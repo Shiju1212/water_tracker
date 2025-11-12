@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<h2>My intake history</h2>
+<ul>
+  {% for log in page_obj %}
+    <li>{{ log.date }} — {{ log.amount }} ml at {{ log.created_at|time:"H:i" }}
+      [<a href="{% url 'edit_log' log.id %}">Edit</a> |
+       <a href="{% url 'delete_log' log.id %}">Delete</a>]
+    </li>
+  {% empty %}
+    <li>No records yet.</li>
+  {% endfor %}
+</ul>
+
+<div>
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+{% endblock %}

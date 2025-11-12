@@ -1,0 +1,19 @@
+# Django files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Environment
+.env
+venv/
+env/
+
+# IDE and OS
+.vscode/
+*.log
+*.pot
+*.pyc
+.DS_Store

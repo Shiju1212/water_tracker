@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Hello, {{ request.user.username }} 👋</h2>
+{% if today_log %}
+  <p>Today's intake: <strong>{{ today_log.amount }} ml</strong> (added at {{ today_log.created_at|time:"H:i" }})</p>
+  <p><a href="{% url 'edit_log' today_log.id %}">Edit</a> |
+     <a href="{% url 'delete_log' today_log.id %}">Delete</a></p>
+{% else %}
+  <p>You haven't added today's intake.</p>
+  <a href="{% url 'add_water' %}">Add now</a>
+{% endif %}
+{% endblock %}

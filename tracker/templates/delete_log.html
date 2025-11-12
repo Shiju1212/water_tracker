@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Delete this record?</h2>
+<p>{{ log.date }} — {{ log.amount }} ml</p>
+<form method="post">
+    {% csrf_token %}
+    <button>Confirm delete</button>
+</form>
+{% endblock %}

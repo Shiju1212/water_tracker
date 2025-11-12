@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Difference between two dates</h2>
+<form method="get">
+  {{ form.as_p }}
+  <button>Calculate</button>
+</form>
+
+{% if result %}
+  <p>{{ result.date1 }} total: <b>{{ result.sum1 }} ml</b></p>
+  <p>{{ result.date2 }} total: <b>{{ result.sum2 }} ml</b></p>
+  <p>Difference (date1 - date2): <b>{{ result.difference }} ml</b></p>
+{% endif %}
+{% endblock %}
